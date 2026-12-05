@@ -1,0 +1,16 @@
+# checkpoint-cadence-watchdog — example configuration
+# ALL numbers below are EXAMPLES. Replace with your own training job's values.
+
+# Total epochs the training job will run.
+total_epochs: 50
+# Save a checkpoint every N epochs (2 = only on even epochs).
+checkpoint_every: 2
+# Approximate seconds per epoch (example: 32.5 minutes = 1950 seconds).
+seconds_per_epoch: 1950
+# Unix timestamp (seconds) when the training started.
+started_ts: 1700000000
+# Seconds past the expected checkpoint time before verdict becomes "stale".
+grace_seconds: 600
+# Monitor heartbeat older than this many x grace_seconds counts as monitor-dead
+# (only when a checkpoint landed within grace_seconds, i.e. the job is alive).
+monitor_heartbeat_timeout_multiplier: 3
